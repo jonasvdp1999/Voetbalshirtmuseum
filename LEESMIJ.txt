@@ -1,25 +1,14 @@
-MIJN VOETBALSHIRTMUSEUM – INSTALLEREN OP IPHONE
+VOETBALSHIRTMUSEUM - FOTO 3D UPDATE
 
-Dit pakket is voorbereid als installeerbare webapp (PWA).
+Upload de INHOUD van deze map naar de hoofdmap van je GitHub repository.
+Kies bij bestaande bestanden voor Replace/Overwrite.
 
-BELANGRIJK
-- Eerst gratis online publiceren via HTTPS. Een los HTML-bestand kan iOS niet als beginscherm-app installeren.
-- De 3D-weergave gebruikt Three.js vanaf een CDN en heeft dus een internetverbinding nodig om die bibliotheek te laden.
-- Je collectie wordt in de browseropslag van dit toestel bewaard. Wis de websitegegevens niet; maak geregeld foto's/back-ups van je collectie.
+Belangrijk: index.html moet direct in de repository-root staan, naast manifest.webmanifest en sw.js.
 
-GRATIS PUBLICEREN MET GITHUB PAGES
-1. Maak gratis een account op https://github.com als je er nog geen hebt.
-2. Maak een nieuwe repository, bijvoorbeeld 'voetbalshirtmuseum'.
-3. Upload ALLE bestanden en mappen uit deze map (index.html, manifest.webmanifest, sw.js, icons/).
-4. Open in GitHub de repository: Settings > Pages.
-5. Kies 'Deploy from a branch', selecteer 'main' en '/ (root)', en sla op.
-6. Wacht tot GitHub de HTTPS-link toont.
+Nieuwe functie:
+- Bij Shirt toevoegen of Bewerken kun je een foto van de voorkant en achterkant kiezen.
+- Gebruik bij voorkeur PNG-afbeeldingen met transparante achtergrond, zodat de foto als shirttextuur op het 3D-shirt ligt.
+- Foto's worden lokaal in de browser opgeslagen. Ze synchroniseren nog NIET automatisch tussen laptop en iPhone.
+- Bij een nieuw toestel moet je de shirts opnieuw invoeren; cloud-synchronisatie voegen we later toe.
 
-INSTALLEREN OP IPHONE
-1. Open de GitHub Pages-link in Safari op je iPhone.
-2. Tik op de Deel-knop (vierkant met pijl omhoog).
-3. Kies 'Zet op beginscherm' / 'Add to Home Screen'.
-4. Zet indien aangeboden 'Open as Web App' aan en tik op 'Voeg toe'.
-5. Start daarna 'Shirtmuseum' via het nieuwe icoon op je beginscherm.
-
-De exacte menu-woorden kunnen verschillen per iOS-versie.
+Na upload: GitHub Actions moet opnieuw groen worden. Open daarna de site en doe Ctrl+F5.
