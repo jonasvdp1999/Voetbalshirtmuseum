@@ -76,7 +76,6 @@ button{border:1px solid #3b4653;background:#17212c;color:#f5f2eb;padding:10px 13
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { RoundedBoxGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const defaults=[
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'10',comp:'Competitie',color:'#6b1020',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'},
@@ -125,7 +124,7 @@ const wallRadius=7.78,wallSegments=46;
 for(let i=0;i<wallSegments;i++){
  const a=arcStart+(i/(wallSegments-1))*arcLength;
  const x=Math.sin(a)*wallRadius,z=Math.cos(a)*wallRadius;
- const panel=new THREE.Mesh(new RoundedBoxGeometry(.48,4.55,.22,4,.055),i%2?wallPanelMat:wallMat);
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(.48,4.55,.22,4,.055),i%2?wallPanelMat:wallMat);
  panel.position.set(x,2.18,z);panel.rotation.y=a+Math.PI;panel.castShadow=true;panel.receiveShadow=true;root.add(panel);
  const reveal=new THREE.Mesh(new THREE.BoxGeometry(.018,4.12,.025),i%2?ledBlue:tileLineMat);
  reveal.position.set(x,2.18,z-.13);reveal.rotation.y=a+Math.PI;root.add(reveal);
@@ -133,7 +132,7 @@ for(let i=0;i<wallSegments;i++){
 // Indirecte lichtkoof boven de lockers.
 for(let i=0;i<30;i++){
  const a=arcStart+(i/29)*arcLength,x=Math.sin(a)*7.18,z=Math.cos(a)*7.18;
- const soffit=new THREE.Mesh(new RoundedBoxGeometry(.48,.22,.62,3,.06),ceilingMat);
+ const soffit=new THREE.Mesh(new THREE.BoxGeometry(.48,.22,.62,3,.06),ceilingMat);
  soffit.position.set(x,4.38,z);soffit.rotation.y=a+Math.PI;root.add(soffit);
  const strip=new THREE.Mesh(new THREE.BoxGeometry(.34,.025,.42),ledBlue);
  strip.position.set(x,4.245,z);strip.rotation.y=a+Math.PI;root.add(strip);
@@ -161,12 +160,12 @@ for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*lockerRadius,z=Math.cos(a)*lockerRadius;
  const unit=new THREE.Group();unit.position.set(x,0,z);unit.rotation.y=a+Math.PI;
  const bayW=1.30,depth=.92,backZ=-.27,frontZ=.52;
- const back=new THREE.Mesh(new RoundedBoxGeometry(bayW,3.42,.16,4,.045),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(bayW,3.42,.16,4,.045),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
  for(const side of [-1,1]){
-  const panel=new THREE.Mesh(new RoundedBoxGeometry(.12,3.42,depth,4,.045),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(.12,3.42,depth,4,.045),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
   const verticalLed=new THREE.Mesh(new THREE.BoxGeometry(.025,2.95,.025),side<0?ledBlue:ledPurple);verticalLed.position.set(side*.56,1.78,.50);unit.add(verticalLed);
  }
- const top=new THREE.Mesh(new RoundedBoxGeometry(bayW+.10,.18,.98,4,.045),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.18,.98,4,.045),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
  const bottom=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.16,.98),lockerLight);bottom.position.set(0,.10,.10);unit.add(bottom);
  const shelf=new THREE.Mesh(new THREE.BoxGeometry(bayW-.18,.11,.72),lockerDark);shelf.position.set(0,3.12,.12);unit.add(shelf);
  const rail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,bayW-.28,12),hangerRailMat);rail.rotation.z=Math.PI/2;rail.position.set(0,2.78,.36);unit.add(rail);
@@ -192,7 +191,7 @@ const signFace=new THREE.Mesh(new THREE.PlaneGeometry(4.35,.58),new THREE.MeshBa
 // Individuele bankmodules volgen dezelfde U-vorm als de lockers; de voorzijde blijft open.
 for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*5.35,z=Math.cos(a)*5.35;
- const seat=new THREE.Mesh(new RoundedBoxGeometry(1.02,.20,.66,5,.075),benchMat);seat.position.set(x,.58,z);seat.rotation.y=a+Math.PI;seat.castShadow=true;root.add(seat);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(1.02,.20,.66,5,.075),benchMat);seat.position.set(x,.58,z);seat.rotation.y=a+Math.PI;seat.castShadow=true;root.add(seat);
  const cushion=new THREE.Mesh(new THREE.BoxGeometry(.98,.07,.62),lockerLight);cushion.position.set(x,.695,z);cushion.rotation.y=a+Math.PI;root.add(cushion);
  for(const side of [-1,1]){
   const leg=new THREE.Mesh(new THREE.BoxGeometry(.075,.52,.09),metal);leg.position.set(x+Math.cos(a)*side*.34,.30,z-Math.sin(a)*side*.34);root.add(leg);
