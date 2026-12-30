@@ -76,6 +76,7 @@ button{border:1px solid #3b4653;background:#17212c;color:#f5f2eb;padding:10px 13
 
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { RoundedBoxGeometry } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const defaults=[
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'10',comp:'Competitie',color:'#6b1020',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'},
@@ -98,7 +99,7 @@ let view='owned',selected=0,editing=-1,yaw=0,targetYaw=0,turn=0;
 const current=()=>data[view],stage=document.getElementById('stage'),canvas=document.getElementById('scene');
 function persist(){try{localStorage.setItem('shirtmuseumData',JSON.stringify(data));localStorage.setItem('myshirts',JSON.stringify(data.owned));}catch(e){alert('Opslaan mislukt. Mogelijk is de browseropslag vol. Gebruik kleinere foto’s.');}}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x14283b);scene.fog=new THREE.Fog(0x14283b,22,42);
 const camera=new THREE.PerspectiveCamera(46,1,.1,100);camera.position.set(0,3.35,12.2);camera.lookAt(0,1.95,0);
@@ -109,8 +110,9 @@ const fillBlue=new THREE.PointLight(0x398bff,48,22);fillBlue.position.set(-5,4,1
 const fillPurple=new THREE.PointLight(0x965cff,38,22);fillPurple.position.set(5,4,-2);scene.add(fillPurple);
 const tunnelLight=new THREE.PointLight(0x77c8ff,32,16);tunnelLight.position.set(0,5,-7);scene.add(tunnelLight);
 function mat(color,rough=.7,metalness=.08){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness});}
-const lockerBlue=mat(0x24577f,.48,.22),lockerLight=mat(0x397eae,.4,.24),lockerDark=mat(0x102e49,.52,.32);
+const lockerBlue=mat(0x173b58,.52,.28),lockerLight=mat(0x285b7e,.38,.32),lockerDark=mat(0x0b2237,.58,.38);
 const benchMat=mat(0x183e5e,.4,.22),floorMat=mat(0x172b3d,.78,.08),trimMat=mat(0xb9e3ff,.28,.35);
+const wallMat=mat(0x10283d,.72,.12),wallPanelMat=mat(0x193b55,.56,.22),ceilingMat=mat(0x0b1c2b,.68,.18),tileLineMat=mat(0x426078,.72,.12);
 const metal=mat(0x9eb7c9,.28,.78),hangerRailMat=mat(0x718da5,.25,.78);
 const ledBlue=new THREE.MeshBasicMaterial({color:0x42a5ff});
 const ledPurple=new THREE.MeshBasicMaterial({color:0x9c5cff});
@@ -118,6 +120,34 @@ const floor=new THREE.Mesh(new THREE.CylinderGeometry(8.15,8.15,.28,96),floorMat
 const floorInset=new THREE.Mesh(new THREE.CylinderGeometry(6.7,6.7,.025,96),mat(0x203e58,.72,.12));floorInset.position.y=-.025;root.add(floorInset);
 // Een open stadionachtige kleedkamer: geen gesloten plafond en geen middenringen.
 const lockerCount=14,lockerRadius=6.85,arcStart=Math.PI*.62,arcLength=Math.PI*.76;
+// Gebogen achtervolume met architecturale wandpanelen; de volledige voorzijde blijft open.
+const wallRadius=7.78,wallSegments=46;
+for(let i=0;i<wallSegments;i++){
+ const a=arcStart+(i/(wallSegments-1))*arcLength;
+ const x=Math.sin(a)*wallRadius,z=Math.cos(a)*wallRadius;
+ const panel=new THREE.Mesh(new RoundedBoxGeometry(.48,4.55,.22,4,.055),i%2?wallPanelMat:wallMat);
+ panel.position.set(x,2.18,z);panel.rotation.y=a+Math.PI;panel.castShadow=true;panel.receiveShadow=true;root.add(panel);
+ const reveal=new THREE.Mesh(new THREE.BoxGeometry(.018,4.12,.025),i%2?ledBlue:tileLineMat);
+ reveal.position.set(x,2.18,z-.13);reveal.rotation.y=a+Math.PI;root.add(reveal);
+}
+// Indirecte lichtkoof boven de lockers.
+for(let i=0;i<30;i++){
+ const a=arcStart+(i/29)*arcLength,x=Math.sin(a)*7.18,z=Math.cos(a)*7.18;
+ const soffit=new THREE.Mesh(new RoundedBoxGeometry(.48,.22,.62,3,.06),ceilingMat);
+ soffit.position.set(x,4.38,z);soffit.rotation.y=a+Math.PI;root.add(soffit);
+ const strip=new THREE.Mesh(new THREE.BoxGeometry(.34,.025,.42),ledBlue);
+ strip.position.set(x,4.245,z);strip.rotation.y=a+Math.PI;root.add(strip);
+}
+// Fijne voegen in de porseleinen vloer.
+for(let r=0;r<5;r++){
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1.25+r*1.12,.008,4,128),tileLineMat);
+ ring.rotation.x=Math.PI/2;ring.position.y=-.012;root.add(ring);
+}
+for(let i=0;i<24;i++){
+ const a=(i/24)*Math.PI*2;
+ const seam=new THREE.Mesh(new THREE.BoxGeometry(.012,.008,6.35),tileLineMat);
+ seam.position.set(Math.sin(a)*3.2,-.012,Math.cos(a)*3.2);seam.rotation.y=a;root.add(seam);
+}
 const lockerUnits=[];
 function lockerAngle(i){return arcStart+(i/(lockerCount-1))*arcLength;}
 function makePlaque(number){
@@ -131,12 +161,12 @@ for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*lockerRadius,z=Math.cos(a)*lockerRadius;
  const unit=new THREE.Group();unit.position.set(x,0,z);unit.rotation.y=a+Math.PI;
  const bayW=1.30,depth=.92,backZ=-.27,frontZ=.52;
- const back=new THREE.Mesh(new THREE.BoxGeometry(bayW,3.42,.12),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
+ const back=new THREE.Mesh(new RoundedBoxGeometry(bayW,3.42,.16,4,.045),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
  for(const side of [-1,1]){
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,3.42,depth),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
+  const panel=new THREE.Mesh(new RoundedBoxGeometry(.12,3.42,depth,4,.045),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
   const verticalLed=new THREE.Mesh(new THREE.BoxGeometry(.025,2.95,.025),side<0?ledBlue:ledPurple);verticalLed.position.set(side*.56,1.78,.50);unit.add(verticalLed);
  }
- const top=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.16,.98),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
+ const top=new THREE.Mesh(new RoundedBoxGeometry(bayW+.10,.18,.98,4,.045),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
  const bottom=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.16,.98),lockerLight);bottom.position.set(0,.10,.10);unit.add(bottom);
  const shelf=new THREE.Mesh(new THREE.BoxGeometry(bayW-.18,.11,.72),lockerDark);shelf.position.set(0,3.12,.12);unit.add(shelf);
  const rail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,bayW-.28,12),hangerRailMat);rail.rotation.z=Math.PI/2;rail.position.set(0,2.78,.36);unit.add(rail);
@@ -162,7 +192,7 @@ const signFace=new THREE.Mesh(new THREE.PlaneGeometry(4.35,.58),new THREE.MeshBa
 // Individuele bankmodules volgen dezelfde U-vorm als de lockers; de voorzijde blijft open.
 for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*5.35,z=Math.cos(a)*5.35;
- const seat=new THREE.Mesh(new THREE.BoxGeometry(1.02,.16,.66),benchMat);seat.position.set(x,.58,z);seat.rotation.y=a+Math.PI;seat.castShadow=true;root.add(seat);
+ const seat=new THREE.Mesh(new RoundedBoxGeometry(1.02,.20,.66,5,.075),benchMat);seat.position.set(x,.58,z);seat.rotation.y=a+Math.PI;seat.castShadow=true;root.add(seat);
  const cushion=new THREE.Mesh(new THREE.BoxGeometry(.98,.07,.62),lockerLight);cushion.position.set(x,.695,z);cushion.rotation.y=a+Math.PI;root.add(cushion);
  for(const side of [-1,1]){
   const leg=new THREE.Mesh(new THREE.BoxGeometry(.075,.52,.09),metal);leg.position.set(x+Math.cos(a)*side*.34,.30,z-Math.sin(a)*side*.34);root.add(leg);
