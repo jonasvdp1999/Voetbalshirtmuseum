@@ -118,7 +118,7 @@ const ceilingInset=new THREE.Mesh(new THREE.CylinderGeometry(6.95,6.95,.035,96),
 function ring(radius,tube,y,material){const m=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,120),material);m.rotation.x=Math.PI/2;m.position.y=y;root.add(m);return m;}
 ring(7.92,.075,6.54,ledBlue);ring(7.72,.045,6.48,ledPurple);
 ring(7.9,.065,.02,ledPurple);ring(7.62,.04,.055,ledBlue);
-ring(5.15,.13,.02,mat(0x6d9fc8,.4));ring(5.15,.045,.12,ledBlue);
+// Centrale vloer blijft volledig vrij: de decoratieve middenringen zijn verwijderd.
 // Gebogen lockers rondom de volledige kamer, zonder clubnamen of logo's.
 const lockerCount=16,lockerRadius=7.15;
 const hangerRailMat=mat(0x55718b,.28,.7);
@@ -126,7 +126,7 @@ const hangerRailMat=mat(0x55718b,.28,.7);
 for(let i=0;i<lockerCount;i++){
  const a=(Math.PI*.62)+(i/(lockerCount-1))*(Math.PI*.76);
  const x=Math.sin(a)*lockerRadius,z=Math.cos(a)*lockerRadius;
- const unit=new THREE.Group();unit.position.set(x,0,z);unit.rotation.y=a+Math.PI;
+ const unit=new THREE.Group();unit.position.set(x,-.31,z);unit.rotation.y=a+Math.PI;
  const back=new THREE.Mesh(new THREE.BoxGeometry(1.92,5.25,.12),lockerBlue);back.position.set(0,3.0,-.16);back.castShadow=true;unit.add(back);
  for(const side of [-1,1]){
   const panel=new THREE.Mesh(new THREE.BoxGeometry(.13,5.35,.72),lockerLight);panel.position.set(side*.99,3.0,.13);panel.castShadow=true;unit.add(panel);
