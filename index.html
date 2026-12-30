@@ -100,8 +100,8 @@ function persist(){try{localStorage.setItem('shirtmuseumData',JSON.stringify(dat
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x14283b);scene.fog=new THREE.Fog(0x14283b,20,38);
-const camera=new THREE.PerspectiveCamera(46,1,.1,100);camera.position.set(0,4.7,13.4);camera.lookAt(0,2.55,0);
+scene.background=new THREE.Color(0x14283b);scene.fog=new THREE.Fog(0x14283b,22,42);
+const camera=new THREE.PerspectiveCamera(46,1,.1,100);camera.position.set(0,3.35,12.2);camera.lookAt(0,1.95,0);
 const root=new THREE.Group();scene.add(root);
 scene.add(new THREE.HemisphereLight(0xd8eaff,0x172b42,1.8));
 const key=new THREE.SpotLight(0xffffff,190,34,Math.PI/3,.55,1);key.position.set(0,12,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);
@@ -117,7 +117,7 @@ const ledPurple=new THREE.MeshBasicMaterial({color:0x9c5cff});
 const floor=new THREE.Mesh(new THREE.CylinderGeometry(8.15,8.15,.28,96),floorMat);floor.position.y=-.18;floor.receiveShadow=true;root.add(floor);
 const floorInset=new THREE.Mesh(new THREE.CylinderGeometry(6.7,6.7,.025,96),mat(0x203e58,.72,.12));floorInset.position.y=-.025;root.add(floorInset);
 // Een open stadionachtige kleedkamer: geen gesloten plafond en geen middenringen.
-const lockerCount=14,lockerRadius=7.15,arcStart=Math.PI*.62,arcLength=Math.PI*.76;
+const lockerCount=14,lockerRadius=6.85,arcStart=Math.PI*.62,arcLength=Math.PI*.76;
 const lockerUnits=[];
 function lockerAngle(i){return arcStart+(i/(lockerCount-1))*arcLength;}
 function makePlaque(number){
@@ -130,50 +130,50 @@ function makePlaque(number){
 for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*lockerRadius,z=Math.cos(a)*lockerRadius;
  const unit=new THREE.Group();unit.position.set(x,0,z);unit.rotation.y=a+Math.PI;
- const bayW=1.22,depth=.88,backZ=-.27,frontZ=.52;
- const back=new THREE.Mesh(new THREE.BoxGeometry(bayW,5.50,.10),lockerBlue);back.position.set(0,2.71,backZ);back.castShadow=true;unit.add(back);
+ const bayW=1.30,depth=.92,backZ=-.27,frontZ=.52;
+ const back=new THREE.Mesh(new THREE.BoxGeometry(bayW,3.42,.12),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
  for(const side of [-1,1]){
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(.085,5.50,depth),lockerLight);panel.position.set(side*(bayW/2-.025),2.71,.10);panel.castShadow=true;unit.add(panel);
-  const verticalLed=new THREE.Mesh(new THREE.BoxGeometry(.025,4.85,.025),side<0?ledBlue:ledPurple);verticalLed.position.set(side*.52,2.72,.50);unit.add(verticalLed);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(.10,3.42,depth),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
+  const verticalLed=new THREE.Mesh(new THREE.BoxGeometry(.025,2.95,.025),side<0?ledBlue:ledPurple);verticalLed.position.set(side*.56,1.78,.50);unit.add(verticalLed);
  }
- const top=new THREE.Mesh(new THREE.BoxGeometry(bayW+.08,.16,.94),lockerLight);top.position.set(0,5.43,.10);unit.add(top);
- const bottom=new THREE.Mesh(new THREE.BoxGeometry(bayW+.08,.16,.94),lockerLight);bottom.position.set(0,.04,.10);unit.add(bottom);
- const shelf=new THREE.Mesh(new THREE.BoxGeometry(bayW-.16,.11,.72),lockerDark);shelf.position.set(0,4.78,.12);unit.add(shelf);
- const rail=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,bayW-.24,12),hangerRailMat);rail.rotation.z=Math.PI/2;rail.position.set(0,3.48,.36);unit.add(rail);
- const hook1=new THREE.Mesh(new THREE.TorusGeometry(.065,.012,8,16,Math.PI*1.65),metal);hook1.position.set(-.34,3.10,.49);unit.add(hook1);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.16,.98),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
+ const bottom=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.16,.98),lockerLight);bottom.position.set(0,.10,.10);unit.add(bottom);
+ const shelf=new THREE.Mesh(new THREE.BoxGeometry(bayW-.18,.11,.72),lockerDark);shelf.position.set(0,3.12,.12);unit.add(shelf);
+ const rail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,bayW-.28,12),hangerRailMat);rail.rotation.z=Math.PI/2;rail.position.set(0,2.78,.36);unit.add(rail);
+ const hook1=new THREE.Mesh(new THREE.TorusGeometry(.055,.012,8,16,Math.PI*1.65),metal);hook1.position.set(-.34,2.55,.49);unit.add(hook1);
  const hook2=hook1.clone();hook2.position.x=.34;unit.add(hook2);
- const plaque=makePlaque(i+1);plaque.position.set(0,5.15,.50);unit.add(plaque);
- const baseTrim=new THREE.Mesh(new THREE.BoxGeometry(bayW-.12,.035,.025),ledBlue);baseTrim.position.set(0,.18,.56);unit.add(baseTrim);
+ const plaque=makePlaque(i+1);plaque.position.set(0,3.27,.50);unit.add(plaque);
+ const baseTrim=new THREE.Mesh(new THREE.BoxGeometry(bayW-.12,.035,.025),ledBlue);baseTrim.position.set(0,.22,.56);unit.add(baseTrim);
  lockerUnits.push(unit);root.add(unit);
 }
 // Donkere achterwandpanelen en stadionachtige lichtbalken boven de lockers.
 for(let i=0;i<lockerCount-1;i++){
  const a=(lockerAngle(i)+lockerAngle(i+1))/2,x=Math.sin(a)*7.72,z=Math.cos(a)*7.72;
- const rib=new THREE.Mesh(new THREE.BoxGeometry(.075,5.85,.12),lockerDark);rib.position.set(x,3.0,z);rib.rotation.y=a+Math.PI;root.add(rib);
+ const rib=new THREE.Mesh(new THREE.BoxGeometry(.11,3.75,.18),lockerDark);rib.position.set(x,1.92,z);rib.rotation.y=a+Math.PI;root.add(rib);
 }
 // De oude dwarsbalk/boog is verwijderd: de zichtlijn door het midden blijft volledig vrij.
 // Naamplaat aan de achterwand, goed zichtbaar vanaf de open voorzijde.
 const signGroup=new THREE.Group();
-const signBack=new THREE.Mesh(new THREE.BoxGeometry(5.2,.9,.18),mat(0x123958,.32,.35));signBack.position.set(0,6.0,-6.62);signGroup.add(signBack);
+const signBack=new THREE.Mesh(new THREE.BoxGeometry(4.6,.68,.18),mat(0x123958,.32,.35));signBack.position.set(0,4.12,-6.62);signGroup.add(signBack);
 const signCanvas=document.createElement('canvas');signCanvas.width=1400;signCanvas.height=240;
 const signCtx=signCanvas.getContext('2d');signCtx.clearRect(0,0,1400,240);signCtx.textAlign='center';signCtx.textBaseline='middle';signCtx.shadowColor='#45aaff';signCtx.shadowBlur=34;signCtx.font='bold 116px Arial';signCtx.fillStyle='#f4faff';signCtx.fillText('HEAVEN OF SHIRTS',700,122);
 const signTexture=new THREE.CanvasTexture(signCanvas);signTexture.colorSpace=THREE.SRGBColorSpace;
-const signFace=new THREE.Mesh(new THREE.PlaneGeometry(4.9,.72),new THREE.MeshBasicMaterial({map:signTexture,transparent:true}));signFace.position.set(0,6.0,-6.515);signGroup.add(signFace);root.add(signGroup);
+const signFace=new THREE.Mesh(new THREE.PlaneGeometry(4.35,.58),new THREE.MeshBasicMaterial({map:signTexture,transparent:true}));signFace.position.set(0,4.12,-6.515);signGroup.add(signFace);root.add(signGroup);
 // Individuele bankmodules volgen dezelfde U-vorm als de lockers; de voorzijde blijft open.
 for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*5.35,z=Math.cos(a)*5.35;
- const seat=new THREE.Mesh(new THREE.BoxGeometry(.94,.18,.62),benchMat);seat.position.set(x,.82,z);seat.rotation.y=a+Math.PI;seat.castShadow=true;root.add(seat);
- const cushion=new THREE.Mesh(new THREE.BoxGeometry(.90,.075,.58),lockerLight);cushion.position.set(x,.945,z);cushion.rotation.y=a+Math.PI;root.add(cushion);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(1.02,.16,.66),benchMat);seat.position.set(x,.58,z);seat.rotation.y=a+Math.PI;seat.castShadow=true;root.add(seat);
+ const cushion=new THREE.Mesh(new THREE.BoxGeometry(.98,.07,.62),lockerLight);cushion.position.set(x,.695,z);cushion.rotation.y=a+Math.PI;root.add(cushion);
  for(const side of [-1,1]){
-  const leg=new THREE.Mesh(new THREE.BoxGeometry(.075,.72,.09),metal);leg.position.set(x+Math.cos(a)*side*.34,.40,z-Math.sin(a)*side*.34);root.add(leg);
+  const leg=new THREE.Mesh(new THREE.BoxGeometry(.075,.52,.09),metal);leg.position.set(x+Math.cos(a)*side*.34,.30,z-Math.sin(a)*side*.34);root.add(leg);
  }
- const seatLed=new THREE.Mesh(new THREE.BoxGeometry(.68,.018,.025),ledPurple);seatLed.position.set(x,.72,z);seatLed.rotation.y=a+Math.PI;root.add(seatLed);
+ const seatLed=new THREE.Mesh(new THREE.BoxGeometry(.72,.018,.025),ledPurple);seatLed.position.set(x,.48,z);seatLed.rotation.y=a+Math.PI;root.add(seatLed);
 }
 // Boven de lockers hangen compacte stadionarmaturen gericht op de shirts.
 for(let i=0;i<8;i++){
- const a=arcStart+(i/7)*arcLength,x=Math.sin(a)*6.85,z=Math.cos(a)*6.85;
- const lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.28),mat(0x172f45,.25,.5));lamp.position.set(x,6.25,z);lamp.rotation.y=a+Math.PI;root.add(lamp);
- const glow=new THREE.PointLight(0xb8dcff,8,4);glow.position.set(x,5.95,z*.96);root.add(glow);
+ const a=arcStart+(i/7)*arcLength,x=Math.sin(a)*6.45,z=Math.cos(a)*6.45;
+ const lamp=new THREE.Mesh(new THREE.BoxGeometry(.48,.14,.32),mat(0x172f45,.25,.5));lamp.position.set(x,3.92,z);lamp.rotation.y=a+Math.PI;root.add(lamp);
+ const glow=new THREE.PointLight(0xb8dcff,8,4);glow.position.set(x,3.65,z*.96);root.add(glow);
 }
 const jerseys=[];
 function makeJersey(d,index,total){
@@ -189,9 +189,9 @@ function makeJersey(d,index,total){
  const hanger=new THREE.Group(),bar=new THREE.Mesh(new THREE.BoxGeometry(1.4,.055,.12),metal),hook=new THREE.Mesh(new THREE.TorusGeometry(.11,.025,8,18,Math.PI*1.7),metal);hanger.add(bar);hook.position.set(0,.18,0);hanger.add(hook);hanger.position.set(0,1.23,0);g.add(hanger);
  const slot=total===1?Math.floor(lockerCount/2):Math.round(index/(total-1)*(lockerCount-1));
  // Het shirt is een child van zijn eigen locker: het kan niet uit de locker schuiven of zelfstandig meedraaien.
- g.position.set(0,2.58,.30);g.rotation.y=0;g.scale.setScalar(.46);g.userData.index=index;lockerUnits[slot].add(g);jerseys.push(g);
+ g.position.set(0,1.68,.30);g.rotation.y=0;g.scale.setScalar(.53);g.userData.index=index;lockerUnits[slot].add(g);jerseys.push(g);
 }
-function clearJerseys(){jerseys.forEach(j=>root.remove(j));jerseys.length=0;}
+function clearJerseys(){jerseys.forEach(j=>{if(j.parent)j.parent.remove(j);});jerseys.length=0;}
 function refresh(){
  clearJerseys();const list=current();list.forEach((s,i)=>makeJersey(s,i,list.length));
  const thumbs=document.getElementById('thumbs');thumbs.innerHTML='';
@@ -208,7 +208,7 @@ function choose(i){
  document.getElementById('shirtTitle').textContent=(s.player||'Shirt')+' · '+(s.number||'');
  const facts=[['Seizoen',s.season],['Rugnummer',s.number],['Competitie',s.comp],['Notitie',s.note]];
  document.getElementById('facts').innerHTML=facts.map(([a,b])=>`<div class="fact"><small>${a}</small><b>${String(b||'—').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</b></div>`).join('');
- jerseys.forEach(j=>j.scale.setScalar(.46));
+ jerseys.forEach(j=>j.scale.setScalar(.53));
  [...document.querySelectorAll('.thumb')].forEach((e,k)=>e.classList.toggle('active',k===i));
  document.getElementById('counter').textContent=(view==='owned'?'MIJN COLLECTIE':'VERKOCHTE SHIRTS')+' · '+String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
 }
@@ -255,7 +255,7 @@ canvas.addEventListener('pointerup',e=>{
 });
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);resize();
-function animate(){requestAnimationFrame(animate);yaw+=(targetYaw-yaw)*.08;camera.position.set(Math.sin(yaw)*13.4,4.7,Math.cos(yaw)*13.4);camera.lookAt(0,2.55,0);renderer.render(scene,camera);}
+function animate(){requestAnimationFrame(animate);yaw+=(targetYaw-yaw)*.08;camera.position.set(Math.sin(yaw)*12.2,3.35,Math.cos(yaw)*12.2);camera.lookAt(0,1.95,0);renderer.render(scene,camera);}
 animate();refresh();if(current().length)choose(0);
 </script>
 <script>
