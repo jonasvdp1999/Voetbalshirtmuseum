@@ -10,13 +10,73 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
-:root{--gold:#d8b46a;--ink:#090d12;--panel:#111923;--muted:#9ba8b5}*{box-sizing:border-box}body{margin:0;background:#080b10;color:#f4f1e9;font-family:Inter,system-ui,Arial,sans-serif;overflow:hidden}.app{height:100dvh;display:flex;flex-direction:column}.top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#0a0e14;border-bottom:1px solid #29313b;z-index:3}.brand{font-weight:800;letter-spacing:.14em;font-size:12px}.brand span{color:var(--gold)}.actions{display:flex;gap:8px}button{border:1px solid #3b4653;background:#17212c;color:#f5f2eb;padding:10px 13px;border-radius:8px;font-weight:650;cursor:pointer}button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}button:hover{filter:brightness(1.13)}.stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 35%,#26323c 0,#111923 45%,#080b10 100%);overflow:hidden}canvas{width:100%;height:100%;display:block}.hint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#080b10c9;border:1px solid #ffffff20;border-radius:30px;padding:9px 14px;color:#c5cbd1;font-size:11px;white-space:nowrap;pointer-events:none}.counter{position:absolute;top:15px;left:16px;color:#d9c18d;font-size:11px;letter-spacing:.16em}.side{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:min(300px,42vw);background:#0b111beF;border:1px solid #b9a16c66;border-radius:14px;padding:16px;box-shadow:0 18px 60px #0009;display:none;backdrop-filter:blur(12px)}.side.show{display:block}.side h2{font-size:19px;margin:0 0 4px}.sub{color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.facts{margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px}.fact small{display:block;color:#8e9ba8;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.fact b{font-size:13px}.side .close{float:right;padding:5px 9px}.bottom{height:72px;background:#0a0e14;border-top:1px solid #29313b;display:flex;align-items:center;gap:12px;padding:10px 16px;overflow-x:auto}.thumb{flex:0 0 54px;height:48px;border:1px solid #47515c;border-radius:7px;display:grid;place-items:center;cursor:pointer;background:#17212c}.thumb.active{border:2px solid var(--gold)}.mini{width:28px;height:34px;clip-path:polygon(25% 0,40% 8%,60% 8%,75% 0,100% 20%,85% 40%,78% 34%,78% 100%,22% 100%,22% 34%,15% 40%,0 20%)}.empty{color:#aab3bc;font-size:13px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:9;padding:16px}.modal.show{display:grid}.dialog{width:min(520px,100%);background:#111923;border:1px solid #46515d;border-radius:15px;padding:20px;max-height:90dvh;overflow:auto}.dialog h2{margin:0 0 16px}.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form label{font-size:11px;color:#aab4bf}.form input,.form select{width:100%;margin-top:5px;padding:11px;border-radius:7px;border:1px solid #3b4653;background:#0a1018;color:white}.form .wide{grid-column:1/-1}.dialog .buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.note{font-size:11px;color:#9aa7b4;line-height:1.5;margin-top:12px}@media(max-width:600px){.top{height:56px;padding:0 10px}.brand{font-size:10px}.actions button{padding:9px;font-size:11px}.side{top:auto;bottom:84px;right:10px;transform:none;width:min(270px,75vw);padding:12px}.side h2{font-size:16px}.facts{gap:7px;margin:9px 0}.hint{bottom:12px;font-size:10px}.bottom{height:62px;padding:7px 10px}.thumb{height:44px;flex-basis:48px}}
+:root{--gold:#d8b46a;--ink:#090d12;--panel:#111923;--muted:#9ba8b5}
+*{box-sizing:border-box}body{margin:0;background:#080b10;color:#f4f1e9;font-family:Inter,system-ui,Arial,sans-serif;overflow:hidden}
+.app{height:100dvh;display:flex;flex-direction:column}.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px;background:#0a0e14;border-bottom:1px solid #29313b;z-index:3}
+.brand{font-weight:800;letter-spacing:.14em;font-size:12px;white-space:nowrap}.brand span{color:var(--gold)}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+button{border:1px solid #3b4653;background:#17212c;color:#f5f2eb;padding:10px 13px;border-radius:8px;font-weight:650;cursor:pointer}button.primary{background:var(--gold);color:#17130b;border-color:var(--gold)}button.danger{border-color:#9c4a4a;background:#421d22}button:disabled{opacity:.4;cursor:not-allowed}button:hover{filter:brightness(1.13)}
+.stage{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 35%,#26323c 0,#111923 45%,#080b10 100%);overflow:hidden}canvas{width:100%;height:100%;display:block}
+.hint{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#080b10c9;border:1px solid #ffffff20;border-radius:30px;padding:9px 14px;color:#c5cbd1;font-size:11px;white-space:nowrap;pointer-events:none}
+.counter{position:absolute;top:15px;left:16px;color:#d9c18d;font-size:11px;letter-spacing:.16em}
+.side{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:min(310px,42vw);background:#0b111bef;border:1px solid #b9a16c66;border-radius:14px;padding:16px;box-shadow:0 18px 60px #0009;display:none;backdrop-filter:blur(12px);max-height:85%;overflow:auto}
+.side.show{display:block}.side h2{font-size:19px;margin:0 0 4px}.sub{color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.facts{margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:11px}.fact small{display:block;color:#8e9ba8;font-size:9px;letter-spacing:.13em;text-transform:uppercase}.fact b{font-size:13px;overflow-wrap:anywhere}
+.side .close{float:right;padding:5px 9px}.side-actions{display:grid;gap:7px}.bottom{height:72px;background:#0a0e14;border-top:1px solid #29313b;display:flex;align-items:center;gap:12px;padding:10px 16px;overflow-x:auto}
+.thumb{flex:0 0 54px;height:48px;border:1px solid #47515c;border-radius:7px;display:grid;place-items:center;cursor:pointer;background:#17212c}.thumb.active{border:2px solid var(--gold)}
+.mini{width:28px;height:34px;clip-path:polygon(25% 0,40% 8%,60% 8%,75% 0,100% 20%,85% 40%,78% 34%,78% 100%,22% 100%,22% 34%,15% 40%,0 20%)}
+.empty{color:#aab3bc;font-size:13px;padding:12px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:9;padding:16px}.modal.show{display:grid}
+.dialog{width:min(520px,100%);background:#111923;border:1px solid #46515d;border-radius:15px;padding:20px;max-height:90dvh;overflow:auto}.dialog h2{margin:0 0 16px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form label{font-size:11px;color:#aab4bf}.form input,.form select{width:100%;margin-top:5px;padding:11px;border-radius:7px;border:1px solid #3b4653;background:#0a1018;color:white}.form .wide{grid-column:1/-1}
+.dialog .buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.note{font-size:11px;color:#9aa7b4;line-height:1.5;margin-top:12px}
+@media(max-width:600px){.top{padding:7px 9px;min-height:58px;align-items:flex-start}.brand{font-size:9px;padding-top:10px}.actions{gap:5px}.actions button{padding:8px;font-size:10px}.side{top:auto;bottom:78px;right:10px;transform:none;width:min(280px,78vw);padding:12px;max-height:70%}.side h2{font-size:16px}.facts{gap:7px;margin:9px 0}.hint{bottom:10px;font-size:9px}.bottom{height:62px;padding:7px 10px}.thumb{height:44px;flex-basis:48px}}
 </style>
 </head>
-<body><div class="app"><header class="top"><div class="brand">MY <span>FOOTBALL</span> COLLECTION</div><div class="actions"><button id="add">＋ Shirt toevoegen</button><button class="primary" id="resetView">⟲ Kamer</button></div></header><main class="stage" id="stage"><div class="counter" id="counter">01 / 06 · MIJN COLLECTIE</div><canvas id="scene"></canvas><aside class="side" id="side"><button class="close" id="close">✕</button><div class="sub" id="club">CLUB</div><h2 id="shirtTitle">Shirtnaam</h2><div class="facts" id="facts"></div><button id="turn" style="width:100%">↻ Draai shirt</button><button id="edit" style="width:100%;margin-top:7px">✎ Bewerk gegevens</button></aside><div class="hint">Sleep om rond te kijken · Klik op een shirt om details te openen</div></main><footer class="bottom" id="thumbs"></footer></div>
-<div class="modal" id="modal"><div class="dialog"><h2 id="modalTitle">Shirt toevoegen</h2><div class="form"><label>Club / land<input id="fclub" placeholder="Bijv. RSC Anderlecht"></label><label>Seizoen<input id="fseason" placeholder="Bijv. 2024/25"></label><label>Speler<input id="fplayer" placeholder="Bijv. Jan Vertonghen"></label><label>Rugnummer<input id="fnumber" placeholder="Bijv. 5"></label><label>Competitie<input id="fcomp" placeholder="Bijv. Jupiler Pro League"></label><label>Kleur<select id="fcolor"><option value="#6b1020">Bordeauxrood</option><option value="#b21d2b">Rood</option><option value="#172e65">Blauw</option><option value="#f0eee4">Wit</option><option value="#15191e">Zwart</option><option value="#e4c33a">Geel</option><option value="#28724c">Groen</option><option value="#e87524">Oranje</option></select></label><label class="wide">Foto voorkant (liefst PNG zonder achtergrond)<input id="ffront" type="file" accept="image/*"></label><label class="wide">Foto achterkant (liefst PNG zonder achtergrond)<input id="fback" type="file" accept="image/*"></label><label class="wide">Notitie<input id="fnote" placeholder="Bijv. wedstrijdshirt, cadeau, handtekening..."></label></div><p class="note">Geef bij voorkeur vrijstaande PNG-fotos op met transparante achtergrond. Foto’s en gegevens worden lokaal in deze browser bewaard. Gebruik compacte afbeeldingen om opslagruimte te sparen.</p><div class="buttons"><button id="cancel">Annuleren</button><button class="primary" id="save">Bewaren</button></div></div></div>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">MY <span>FOOTBALL</span> COLLECTION</div>
+  <div class="actions">
+    <button id="collectionToggle">▣ Verkochte shirts</button>
+    <button id="add">＋ Shirt toevoegen</button>
+    <button class="primary" id="resetView">⟲ Kamer</button>
+  </div>
+</header>
+<main class="stage" id="stage">
+  <div class="counter" id="counter">MIJN COLLECTIE</div><canvas id="scene"></canvas>
+  <aside class="side" id="side">
+    <button class="close" id="close">✕</button><div class="sub" id="club">CLUB</div><h2 id="shirtTitle">Shirtnaam</h2>
+    <div class="facts" id="facts"></div>
+    <div class="side-actions">
+      <button id="turn">↻ Draai shirt</button><button id="edit">✎ Bewerk gegevens</button>
+      <button class="primary" id="moveShirt">⇄ Verplaats naar verkocht</button>
+      <button class="danger" id="deleteShirt">Verwijder shirt</button>
+    </div>
+  </aside>
+  <div class="hint">Sleep om rond te kijken · Klik op een shirt om details te openen</div>
+</main>
+<footer class="bottom" id="thumbs"></footer>
+</div>
+
+<div class="modal" id="modal"><div class="dialog">
+<h2 id="modalTitle">Shirt toevoegen</h2>
+<div class="form">
+<label>Club / land<input id="fclub" placeholder="Bijv. RSC Anderlecht"></label>
+<label>Seizoen<input id="fseason" placeholder="Bijv. 2024/25"></label>
+<label>Speler<input id="fplayer" placeholder="Bijv. Jan Vertonghen"></label>
+<label>Rugnummer<input id="fnumber" placeholder="Bijv. 5"></label>
+<label>Competitie<input id="fcomp" placeholder="Bijv. Jupiler Pro League"></label>
+<label>Kleur<select id="fcolor"><option value="#6b1020">Bordeauxrood</option><option value="#b21d2b">Rood</option><option value="#172e65">Blauw</option><option value="#f0eee4">Wit</option><option value="#15191e">Zwart</option><option value="#e4c33a">Geel</option><option value="#28724c">Groen</option><option value="#e87524">Oranje</option></select></label>
+<label class="wide">Foto voorkant (liefst PNG zonder achtergrond)<input id="ffront" type="file" accept="image/*"></label>
+<label class="wide">Foto achterkant (liefst PNG zonder achtergrond)<input id="fback" type="file" accept="image/*"></label>
+<label class="wide">Notitie<input id="fnote" placeholder="Bijv. wedstrijdshirt, cadeau, handtekening..."></label>
+</div>
+<p class="note">Foto's en gegevens worden lokaal in deze browser bewaard. Gebruik compacte afbeeldingen om opslagruimte te sparen. Bij bewerken blijven bestaande foto's behouden als je geen nieuwe foto kiest.</p>
+<div class="buttons"><button id="cancel">Annuleren</button><button class="primary" id="save">Bewaren</button></div>
+</div></div>
+
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
 const defaults=[
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'10',comp:'Competitie',color:'#6b1020',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'},
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'7',comp:'Competitie',color:'#172e65',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'},
@@ -24,35 +84,115 @@ const defaults=[
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'4',comp:'Competitie',color:'#28724c',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'},
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'11',comp:'Competitie',color:'#e4c33a',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'},
 {club:'Mijn collectie',season:'Voorbeeld',player:'Voeg speler toe',number:'1',comp:'Competitie',color:'#15191e',note:'Vervang deze voorbeeldgegevens door je eigen shirt.'}
-];let shirts;try{shirts=JSON.parse(localStorage.getItem('myshirts')||'null')||defaults.map(x=>({...x}));}catch{shirts=defaults.map(x=>({...x}));}
-const stage=document.getElementById('stage'),canvas=document.getElementById('scene');const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1118,11,26);const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,3.2,11.5);let yaw=0,targetYaw=0,selected=0,turn=0;const root=new THREE.Group();scene.add(root);
-scene.add(new THREE.HemisphereLight(0xb9c9dc,0x151018,2));const key=new THREE.SpotLight(0xffdfaa,110,24,Math.PI/4,.5,1);key.position.set(0,8,5);key.castShadow=true;scene.add(key);const rim=new THREE.PointLight(0x547da9,22,12);rim.position.set(-5,3,-3);scene.add(rim);
-function mat(color,rough=.7){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.08})}const dark=mat(0x141c25),metal=mat(0x87919b,.35),floorMat=mat(0x202832);
-const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.25,15),floorMat);floor.position.set(0,-.18,-1);floor.receiveShadow=true;root.add(floor);const back=new THREE.Mesh(new THREE.BoxGeometry(18,7,.25),dark);back.position.set(0,3,-4);root.add(back);
-// locker bays
+];
+
+let data;
+try {
+  data=JSON.parse(localStorage.getItem('shirtmuseumData')||'null');
+  if(!data || !Array.isArray(data.owned) || !Array.isArray(data.sold)){
+    const old=JSON.parse(localStorage.getItem('myshirts')||'null');
+    data={owned:Array.isArray(old)?old:defaults.map(x=>({...x})),sold:[]};
+  }
+} catch { data={owned:defaults.map(x=>({...x})),sold:[]}; }
+let view='owned',selected=0,editing=-1,yaw=0,targetYaw=0,turn=0;
+const current=()=>data[view],stage=document.getElementById('stage'),canvas=document.getElementById('scene');
+function persist(){try{localStorage.setItem('shirtmuseumData',JSON.stringify(data));localStorage.setItem('myshirts',JSON.stringify(data.owned));}catch(e){alert('Opslaan mislukt. Mogelijk is de browseropslag vol. Gebruik kleinere foto’s.');}}
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1118,11,26);
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,3.2,11.5);
+const root=new THREE.Group();scene.add(root);
+scene.add(new THREE.HemisphereLight(0xb9c9dc,0x151018,2));
+const key=new THREE.SpotLight(0xffdfaa,110,24,Math.PI/4,.5,1);key.position.set(0,8,5);key.castShadow=true;scene.add(key);
+const rim=new THREE.PointLight(0x547da9,22,12);rim.position.set(-5,3,-3);scene.add(rim);
+function mat(color,rough=.7){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.08})}
+const dark=mat(0x141c25),metal=mat(0x87919b,.35),floorMat=mat(0x202832);
+const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.25,15),floorMat);floor.position.set(0,-.18,-1);floor.receiveShadow=true;root.add(floor);
+const backWall=new THREE.Mesh(new THREE.BoxGeometry(18,7,.25),dark);backWall.position.set(0,3,-4);root.add(backWall);
 for(let i=0;i<7;i++){let x=(i-3)*2.35;let frame=new THREE.Mesh(new THREE.BoxGeometry(2.12,5.9,.22),mat(0x25313c));frame.position.set(x,2.85,-3.72);root.add(frame);let inset=new THREE.Mesh(new THREE.BoxGeometry(1.94,5.68,.12),mat(0x111923));inset.position.set(x,2.85,-3.57);root.add(inset);let glow=new THREE.Mesh(new THREE.BoxGeometry(1.65,.035,.04),new THREE.MeshBasicMaterial({color:0xb99558}));glow.position.set(x,5.5,-3.48);root.add(glow);let rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.72,12),metal);rod.rotation.z=Math.PI/2;rod.position.set(x,4.7,-2.9);root.add(rod);}
-// side walls and ceiling strips
 for(let s of [-1,1]){let wall=new THREE.Mesh(new THREE.BoxGeometry(.2,6,9),mat(0x111923));wall.position.set(s*8,2.8,-.2);root.add(wall);}
-const jerseys=[];function makeJersey(data,index){let g=new THREE.Group();let shape=new THREE.Shape();shape.moveTo(-.52,1.02);shape.lineTo(-.23,1.16);shape.lineTo(-.12,1.03);shape.lineTo(.12,1.03);shape.lineTo(.23,1.16);shape.lineTo(.52,1.02);shape.lineTo(.83,.56);shape.lineTo(.63,.34);shape.lineTo(.48,.52);shape.lineTo(.46,-.92);shape.lineTo(-.46,-.92);shape.lineTo(-.48,.52);shape.lineTo(-.63,.34);shape.lineTo(-.83,.56);shape.closePath();let geo=new THREE.ExtrudeGeometry(shape,{depth:.07,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.025});let jersey=new THREE.Mesh(geo,mat(data.color,.42));jersey.castShadow=true;jersey.receiveShadow=true;g.add(jersey);
-let canvas2=document.createElement('canvas');canvas2.width=512;canvas2.height=640;let c=canvas2.getContext('2d');c.clearRect(0,0,512,640);c.fillStyle='#ffffff';c.textAlign='center';c.font='bold 34px Arial';c.fillText(String(data.player||'').toUpperCase().slice(0,18),256,185);c.font='bold 190px Arial';c.fillText(String(data.number||''),256,405);let tex=new THREE.CanvasTexture(canvas2);tex.colorSpace=THREE.SRGBColorSpace;let print=new THREE.Mesh(new THREE.PlaneGeometry(.92,1.13),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));print.position.set(0,.02,.112);g.add(print);
-function addPhotoPlane(src,z,back=false){if(!src)return;const image=new Image();image.onload=()=>{const texture=new THREE.Texture(image);texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;const plane=new THREE.Mesh(new THREE.PlaneGeometry(.98,1.22),new THREE.MeshBasicMaterial({map:texture,transparent:true,side:THREE.DoubleSide,depthWrite:false}));plane.position.set(0,.02,z);if(back)plane.rotation.y=Math.PI;g.add(plane);};image.src=src;}
-addPhotoPlane(data.front,.155,false);addPhotoPlane(data.back,-.155,true);
-let hanger=new THREE.Group();let bar=new THREE.Mesh(new THREE.BoxGeometry(1.4,.055,.12),metal);hanger.add(bar);let hook=new THREE.Mesh(new THREE.TorusGeometry(.11,.025,8,18,Math.PI*1.7),metal);hook.position.set(0,.18,0);hanger.add(hook);hanger.position.set(0,1.23,0);g.add(hanger);let x=(index-(shirts.length-1)/2)*2.15;g.position.set(x,2.2,-2.55);g.userData.index=index;root.add(g);jerseys.push(g);}
-function rebuild(){jerseys.forEach(j=>root.remove(j));jerseys.length=0;shirts.forEach(makeJersey);document.getElementById('thumbs').innerHTML='';shirts.forEach((s,i)=>{let b=document.createElement('div');b.className='thumb'+(i===selected?' active':'');let m=document.createElement('div');m.className='mini';m.style.background=s.color;b.append(m);b.title=s.club;b.onclick=()=>choose(i);document.getElementById('thumbs').append(b)});document.getElementById('counter').textContent=String(selected+1).padStart(2,'0')+' / '+String(shirts.length).padStart(2,'0')+' · MIJN COLLECTIE';}
-function choose(i){selected=i;document.getElementById('side').classList.add('show');let s=shirts[i];document.getElementById('club').textContent=s.club||'CLUB';document.getElementById('shirtTitle').textContent=(s.player||'Shirt')+' · '+(s.number||'');document.getElementById('facts').innerHTML=[['Seizoen',s.season],['Rugnummer',s.number],['Competitie',s.comp],['Notitie',s.note]].map(([a,b])=>`<div class="fact"><small>${a}</small><b>${b||'—'}</b></div>`).join('');jerseys.forEach((j,k)=>j.scale.setScalar(k===i?1.13:1));rebuildThumbActive();}
-function rebuildThumbActive(){[...document.querySelectorAll('.thumb')].forEach((e,i)=>e.classList.toggle('active',i===selected));document.getElementById('counter').textContent=String(selected+1).padStart(2,'0')+' / '+String(shirts.length).padStart(2,'0')+' · MIJN COLLECTIE';}
-function saveLocal(){localStorage.setItem('myshirts',JSON.stringify(shirts));}
-const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw:targetYaw};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(down){targetYaw=down.yaw+(e.clientX-down.x)*.006}});canvas.addEventListener('pointerup',e=>{if(!down)return;let moved=Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y);if(moved<10){let r=canvas.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mouse,camera);let hits=ray.intersectObjects(jerseys,true);if(hits.length){let obj=hits[0].object;while(obj.parent&&!obj.userData.index&&obj.parent!==root)obj=obj.parent;if(obj.userData.index!==undefined)choose(obj.userData.index)}}down=null});
-function resize(){let w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}window.addEventListener('resize',resize);resize();
-function animate(){requestAnimationFrame(animate);yaw+=(targetYaw-yaw)*.08;root.rotation.y=yaw;jerseys.forEach((j,i)=>{j.rotation.y+=(i===selected?turn:0-j.rotation.y)*.04});renderer.render(scene,camera)}animate();
-const modal=document.getElementById('modal');let editing=-1;function openForm(idx=-1){editing=idx;let s=idx>=0?shirts[idx]:{club:'',season:'',player:'',number:'',comp:'',color:'#6b1020',note:''};document.getElementById('modalTitle').textContent=idx>=0?'Shirt bewerken':'Shirt toevoegen';[['fclub','club'],['fseason','season'],['fplayer','player'],['fnumber','number'],['fcomp','comp'],['fcolor','color'],['fnote','note']].forEach(([id,k])=>document.getElementById(id).value=s[k]||'');modal.classList.add('show')}
-document.getElementById('add').onclick=()=>openForm();document.getElementById('edit').onclick=()=>openForm(selected);document.getElementById('cancel').onclick=()=>modal.classList.remove('show');function readPhoto(file){return new Promise((resolve,reject)=>{if(!file){resolve(null);return;}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
-document.getElementById('save').onclick=async()=>{let s={};[['fclub','club'],['fseason','season'],['fplayer','player'],['fnumber','number'],['fcomp','comp'],['fcolor','color'],['fnote','note']].forEach(([id,k])=>s[k]=document.getElementById(id).value);const old=editing>=0?shirts[editing]:{};try{s.front=await readPhoto(document.getElementById('ffront').files[0])||old.front||'';s.back=await readPhoto(document.getElementById('fback').files[0])||old.back||'';if(editing>=0)shirts[editing]=s;else{shirts.push(s);selected=shirts.length-1}saveLocal();modal.classList.remove('show');rebuild();choose(selected);}catch(e){alert('De foto kon niet worden ingelezen. Probeer een kleinere afbeelding.');}};document.getElementById('close').onclick=()=>document.getElementById('side').classList.remove('show');document.getElementById('turn').onclick=()=>{turn+=Math.PI;setTimeout(()=>turn=0,700)};document.getElementById('resetView').onclick=()=>{targetYaw=0;document.getElementById('side').classList.remove('show')};rebuild();choose(0);
+const jerseys=[];
+function makeJersey(d,index,total){
+ const g=new THREE.Group(),shape=new THREE.Shape();
+ shape.moveTo(-.52,1.02);shape.lineTo(-.23,1.16);shape.lineTo(-.12,1.03);shape.lineTo(.12,1.03);shape.lineTo(.23,1.16);shape.lineTo(.52,1.02);shape.lineTo(.83,.56);shape.lineTo(.63,.34);shape.lineTo(.48,.52);shape.lineTo(.46,-.92);shape.lineTo(-.46,-.92);shape.lineTo(-.48,.52);shape.lineTo(-.63,.34);shape.lineTo(-.83,.56);shape.closePath();
+ const geo=new THREE.ExtrudeGeometry(shape,{depth:.07,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.035,bevelThickness:.025});
+ const jersey=new THREE.Mesh(geo,mat(d.color||'#6b1020',.42));jersey.castShadow=true;jersey.receiveShadow=true;g.add(jersey);
+ const cv=document.createElement('canvas');cv.width=512;cv.height=640;const c=cv.getContext('2d');c.clearRect(0,0,512,640);c.fillStyle='#fff';c.textAlign='center';c.font='bold 34px Arial';c.fillText(String(d.player||'').toUpperCase().slice(0,18),256,185);c.font='bold 190px Arial';c.fillText(String(d.number||''),256,405);
+ const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+ const print=new THREE.Mesh(new THREE.PlaneGeometry(.92,1.13),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));print.position.set(0,.02,.112);g.add(print);
+ function photo(src,z,isBack=false){if(!src)return;const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;const p=new THREE.Mesh(new THREE.PlaneGeometry(.98,1.22),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false}));p.position.set(0,.02,z);if(isBack)p.rotation.y=Math.PI;g.add(p);};im.src=src;}
+ photo(d.front,.155);photo(d.back,-.155,true);
+ const hanger=new THREE.Group(),bar=new THREE.Mesh(new THREE.BoxGeometry(1.4,.055,.12),metal),hook=new THREE.Mesh(new THREE.TorusGeometry(.11,.025,8,18,Math.PI*1.7),metal);hanger.add(bar);hook.position.set(0,.18,0);hanger.add(hook);hanger.position.set(0,1.23,0);g.add(hanger);
+ g.position.set((index-(total-1)/2)*2.15,2.2,-2.55);g.userData.index=index;root.add(g);jerseys.push(g);
+}
+function clearJerseys(){jerseys.forEach(j=>root.remove(j));jerseys.length=0;}
+function refresh(){
+ clearJerseys();const list=current();list.forEach((s,i)=>makeJersey(s,i,list.length));
+ const thumbs=document.getElementById('thumbs');thumbs.innerHTML='';
+ list.forEach((s,i)=>{const b=document.createElement('div');b.className='thumb'+(i===selected?' active':'');const m=document.createElement('div');m.className='mini';m.style.background=s.color||'#6b1020';b.append(m);b.title=s.club||'Shirt';b.onclick=()=>choose(i);thumbs.append(b);});
+ document.getElementById('counter').textContent=(view==='owned'?'MIJN COLLECTIE':'VERKOCHTE SHIRTS')+' · '+String(list.length).padStart(2,'0')+' SHIRTS';
+ document.getElementById('collectionToggle').textContent=view==='owned'?'▣ Verkochte shirts':'← Mijn collectie';
+ document.getElementById('moveShirt').textContent=view==='owned'?'⇄ Verplaats naar verkocht':'↩ Zet terug in mijn collectie';
+ document.getElementById('side').classList.remove('show');
+ if(list.length){selected=Math.max(0,Math.min(selected,list.length-1));}
+}
+function choose(i){
+ const list=current();if(!list.length)return;selected=i;const s=list[i];
+ document.getElementById('side').classList.add('show');document.getElementById('club').textContent=s.club||'CLUB';
+ document.getElementById('shirtTitle').textContent=(s.player||'Shirt')+' · '+(s.number||'');
+ const facts=[['Seizoen',s.season],['Rugnummer',s.number],['Competitie',s.comp],['Notitie',s.note]];
+ document.getElementById('facts').innerHTML=facts.map(([a,b])=>`<div class="fact"><small>${a}</small><b>${String(b||'—').replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</b></div>`).join('');
+ jerseys.forEach((j,k)=>j.scale.setScalar(k===i?1.13:1));
+ [...document.querySelectorAll('.thumb')].forEach((e,k)=>e.classList.toggle('active',k===i));
+ document.getElementById('counter').textContent=(view==='owned'?'MIJN COLLECTIE':'VERKOCHTE SHIRTS')+' · '+String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');
+}
+function openForm(idx=-1){
+ editing=idx;const s=idx>=0?current()[idx]:{club:'',season:'',player:'',number:'',comp:'',color:'#6b1020',note:''};
+ document.getElementById('modalTitle').textContent=idx>=0?'Shirt bewerken':'Shirt toevoegen';
+ [['fclub','club'],['fseason','season'],['fplayer','player'],['fnumber','number'],['fcomp','comp'],['fcolor','color'],['fnote','note']].forEach(([id,k])=>document.getElementById(id).value=s[k]||'');
+ document.getElementById('ffront').value='';document.getElementById('fback').value='';document.getElementById('modal').classList.add('show');
+}
+function readPhoto(file){return new Promise((resolve,reject)=>{if(!file){resolve(null);return;}const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+document.getElementById('add').onclick=()=>openForm();
+document.getElementById('edit').onclick=()=>{if(current().length)openForm(selected);};
+document.getElementById('cancel').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('save').onclick=async()=>{
+ const s={};[['fclub','club'],['fseason','season'],['fplayer','player'],['fnumber','number'],['fcomp','comp'],['fcolor','color'],['fnote','note']].forEach(([id,k])=>s[k]=document.getElementById(id).value);
+ const old=editing>=0?current()[editing]:{};
+ try{
+  s.front=await readPhoto(document.getElementById('ffront').files[0])||old.front||'';
+  s.back=await readPhoto(document.getElementById('fback').files[0])||old.back||'';
+  if(editing>=0)current()[editing]=s;else{current().push(s);selected=current().length-1;}
+  persist();document.getElementById('modal').classList.remove('show');refresh();if(current().length)choose(selected);
+ }catch(e){alert('De foto kon niet worden ingelezen. Probeer een kleinere afbeelding.');}
+};
+document.getElementById('moveShirt').onclick=()=>{
+ if(!current().length)return;const from=current(),to=view==='owned'?data.sold:data.owned;
+ to.push(from.splice(selected,1)[0]);persist();selected=Math.max(0,selected-1);refresh();if(current().length)choose(selected);
+};
+document.getElementById('deleteShirt').onclick=()=>{
+ if(!current().length)return;const s=current()[selected];if(!confirm('Wil je het shirt "'+(s.club||'dit shirt')+'" definitief verwijderen? Dit kan niet ongedaan worden.'))return;
+ current().splice(selected,1);persist();selected=Math.max(0,selected-1);refresh();if(current().length)choose(selected);
+};
+document.getElementById('collectionToggle').onclick=()=>{view=view==='owned'?'sold':'owned';selected=0;refresh();if(current().length)choose(0);};
+document.getElementById('close').onclick=()=>document.getElementById('side').classList.remove('show');
+document.getElementById('turn').onclick=()=>{turn+=Math.PI;setTimeout(()=>turn=0,700);};
+document.getElementById('resetView').onclick=()=>{targetYaw=0;document.getElementById('side').classList.remove('show');};
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
+canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw:targetYaw};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener('pointermove',e=>{if(down)targetYaw=down.yaw+(e.clientX-down.x)*.006;});
+canvas.addEventListener('pointerup',e=>{
+ if(!down)return;const moved=Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y);
+ if(moved<10){const r=canvas.getBoundingClientRect();mouse.x=((e.clientX-r.left)/r.width)*2-1;mouse.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(jerseys,true);
+  if(hits.length){let obj=hits[0].object;while(obj.parent&&!Object.prototype.hasOwnProperty.call(obj.userData,'index')&&obj.parent!==root)obj=obj.parent;if(Object.prototype.hasOwnProperty.call(obj.userData,'index'))choose(obj.userData.index);}
+ }down=null;
+});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+function animate(){requestAnimationFrame(animate);yaw+=(targetYaw-yaw)*.08;root.rotation.y=yaw;jerseys.forEach((j,i)=>{j.rotation.y+=(i===selected?turn:0-j.rotation.y)*.04;});renderer.render(scene,camera);}
+animate();refresh();if(current().length)choose(0);
 </script>
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-}
+if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
