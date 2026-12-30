@@ -99,18 +99,47 @@ const current=()=>data[view],stage=document.getElementById('stage'),canvas=docum
 function persist(){try{localStorage.setItem('shirtmuseumData',JSON.stringify(data));localStorage.setItem('myshirts',JSON.stringify(data.owned));}catch(e){alert('Opslaan mislukt. Mogelijk is de browseropslag vol. Gebruik kleinere foto’s.');}}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b1118,11,26);
-const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,3.2,11.5);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9fc9e8);scene.fog=new THREE.Fog(0x9fc9e8,18,34);
+const camera=new THREE.PerspectiveCamera(48,1,.1,100);camera.position.set(0,4.2,13.8);camera.lookAt(0,2.1,0);
 const root=new THREE.Group();scene.add(root);
-scene.add(new THREE.HemisphereLight(0xb9c9dc,0x151018,2));
-const key=new THREE.SpotLight(0xffdfaa,110,24,Math.PI/4,.5,1);key.position.set(0,8,5);key.castShadow=true;scene.add(key);
-const rim=new THREE.PointLight(0x547da9,22,12);rim.position.set(-5,3,-3);scene.add(rim);
-function mat(color,rough=.7){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:.08})}
-const dark=mat(0x141c25),metal=mat(0x87919b,.35),floorMat=mat(0x202832);
-const floor=new THREE.Mesh(new THREE.BoxGeometry(18,.25,15),floorMat);floor.position.set(0,-.18,-1);floor.receiveShadow=true;root.add(floor);
-const backWall=new THREE.Mesh(new THREE.BoxGeometry(18,7,.25),dark);backWall.position.set(0,3,-4);root.add(backWall);
-for(let i=0;i<7;i++){let x=(i-3)*2.35;let frame=new THREE.Mesh(new THREE.BoxGeometry(2.12,5.9,.22),mat(0x25313c));frame.position.set(x,2.85,-3.72);root.add(frame);let inset=new THREE.Mesh(new THREE.BoxGeometry(1.94,5.68,.12),mat(0x111923));inset.position.set(x,2.85,-3.57);root.add(inset);let glow=new THREE.Mesh(new THREE.BoxGeometry(1.65,.035,.04),new THREE.MeshBasicMaterial({color:0xb99558}));glow.position.set(x,5.5,-3.48);root.add(glow);let rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.72,12),metal);rod.rotation.z=Math.PI/2;rod.position.set(x,4.7,-2.9);root.add(rod);}
-for(let s of [-1,1]){let wall=new THREE.Mesh(new THREE.BoxGeometry(.2,6,9),mat(0x111923));wall.position.set(s*8,2.8,-.2);root.add(wall);}
+scene.add(new THREE.HemisphereLight(0xdceeff,0x40516c,2.15));
+const key=new THREE.SpotLight(0xffffff,145,30,Math.PI/3,.55,1);key.position.set(0,11,5);key.castShadow=true;scene.add(key);
+const fillBlue=new THREE.PointLight(0x438cff,38,18);fillBlue.position.set(-5,4,1);scene.add(fillBlue);
+const fillPurple=new THREE.PointLight(0x9a55ff,34,18);fillPurple.position.set(5,4,-2);scene.add(fillPurple);
+function mat(color,rough=.7,metalness=.08){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness});}
+const lockerBlue=mat(0x9bc7e8,.48,.12),lockerLight=mat(0xb9dcf4,.42,.1),lockerDark=mat(0x6e9fc6,.55,.12);
+const benchMat=mat(0x79a9d0,.42,.12),floorMat=mat(0x8db9dc,.55,.08),trimMat=mat(0xe4f3ff,.3,.2);
+const ledBlue=new THREE.MeshBasicMaterial({color:0x3c8dff});
+const ledPurple=new THREE.MeshBasicMaterial({color:0xa45bff});
+const floor=new THREE.Mesh(new THREE.CylinderGeometry(8.15,8.15,.28,96),floorMat);floor.position.y=-.18;floor.receiveShadow=true;root.add(floor);
+const floorInset=new THREE.Mesh(new THREE.CylinderGeometry(6.7,6.7,.025,96),mat(0xa8cfee,.65));floorInset.position.y=-.025;root.add(floorInset);
+const ceiling=new THREE.Mesh(new THREE.CylinderGeometry(8.15,8.15,.22,96),mat(0x9bc5e5,.58));ceiling.position.y=6.75;root.add(ceiling);
+const ceilingInset=new THREE.Mesh(new THREE.CylinderGeometry(6.95,6.95,.035,96),mat(0xb9d9f1,.5));ceilingInset.position.y=6.61;root.add(ceilingInset);
+function ring(radius,tube,y,material){const m=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,120),material);m.rotation.x=Math.PI/2;m.position.y=y;root.add(m);return m;}
+ring(7.92,.075,6.54,ledBlue);ring(7.72,.045,6.48,ledPurple);
+ring(7.9,.065,.02,ledPurple);ring(7.62,.04,.055,ledBlue);
+ring(5.15,.13,.02,mat(0x6d9fc8,.4));ring(5.15,.045,.12,ledBlue);
+// Gebogen lockers rondom de volledige kamer, zonder clubnamen of logo's.
+const lockerCount=20,lockerRadius=7.15;
+for(let i=0;i<lockerCount;i++){
+ const a=(i/lockerCount)*Math.PI*2;
+ const x=Math.sin(a)*lockerRadius,z=Math.cos(a)*lockerRadius;
+ const unit=new THREE.Group();unit.position.set(x,0,z);unit.rotation.y=a+Math.PI;
+ const shell=new THREE.Mesh(new THREE.BoxGeometry(2.18,5.55,.42),lockerBlue);shell.position.y=3.0;shell.castShadow=true;shell.receiveShadow=true;unit.add(shell);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(1.98,5.25,.055),lockerLight);door.position.set(0,3.02,.245);unit.add(door);
+ const inner=new THREE.Mesh(new THREE.BoxGeometry(1.82,5.08,.025),lockerBlue);inner.position.set(0,3.02,.28);unit.add(inner);
+ const topLine=new THREE.Mesh(new THREE.BoxGeometry(1.8,.045,.035),ledBlue);topLine.position.set(0,5.48,.31);unit.add(topLine);
+ const handle=new THREE.Mesh(new THREE.BoxGeometry(.045,.48,.06),trimMat);handle.position.set(.72,3.0,.34);unit.add(handle);
+ const ventMat=mat(0x648fb5,.6);
+ for(let v=0;v<4;v++){const vent=new THREE.Mesh(new THREE.BoxGeometry(.42,.025,.018),ventMat);vent.position.set(0,4.95-v*.12,.31);unit.add(vent);}
+ root.add(unit);
+}
+// Doorlopende gebogen zitbank aan de binnenzijde van de lockers.
+const benchBase=new THREE.Mesh(new THREE.TorusGeometry(5.25,.22,16,120),benchMat);benchBase.rotation.x=Math.PI/2;benchBase.position.y=.48;benchBase.castShadow=true;root.add(benchBase);
+const benchSeat=new THREE.Mesh(new THREE.TorusGeometry(5.25,.42,16,120),lockerLight);benchSeat.rotation.x=Math.PI/2;benchSeat.position.y=.78;benchSeat.castShadow=true;root.add(benchSeat);
+const benchGlow=new THREE.Mesh(new THREE.TorusGeometry(5.25,.035,10,120),ledPurple);benchGlow.rotation.x=Math.PI/2;benchGlow.position.y=.38;root.add(benchGlow);
+// Subtiele verticale steunpoten onder de ronde bank.
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2;const leg=new THREE.Mesh(new THREE.CylinderGeometry(.055,.075,.55,10),lockerDark);leg.position.set(Math.sin(a)*5.25,.2,Math.cos(a)*5.25);root.add(leg);}
 const jerseys=[];
 function makeJersey(d,index,total){
  const g=new THREE.Group(),shape=new THREE.Shape();
@@ -123,7 +152,7 @@ function makeJersey(d,index,total){
  function photo(src,z,isBack=false){if(!src)return;const im=new Image();im.onload=()=>{const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;const p=new THREE.Mesh(new THREE.PlaneGeometry(.98,1.22),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false}));p.position.set(0,.02,z);if(isBack)p.rotation.y=Math.PI;g.add(p);};im.src=src;}
  photo(d.front,.155);photo(d.back,-.155,true);
  const hanger=new THREE.Group(),bar=new THREE.Mesh(new THREE.BoxGeometry(1.4,.055,.12),metal),hook=new THREE.Mesh(new THREE.TorusGeometry(.11,.025,8,18,Math.PI*1.7),metal);hanger.add(bar);hook.position.set(0,.18,0);hanger.add(hook);hanger.position.set(0,1.23,0);g.add(hanger);
- g.position.set((index-(total-1)/2)*2.15,2.2,-2.55);g.userData.index=index;root.add(g);jerseys.push(g);
+ const angle=total===1?0:((index/(total-1))-.5)*Math.PI*1.22;const radius=6.05;g.position.set(Math.sin(angle)*radius,2.65,Math.cos(angle)*radius);g.rotation.y=angle+Math.PI;g.scale.setScalar(.78);g.userData.index=index;root.add(g);jerseys.push(g);
 }
 function clearJerseys(){jerseys.forEach(j=>root.remove(j));jerseys.length=0;}
 function refresh(){
