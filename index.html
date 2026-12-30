@@ -139,6 +139,21 @@ for(let i=0;i<lockerCount;i++){
  const led2=new THREE.Mesh(new THREE.BoxGeometry(1.72,.025,.025),ledPurple);led2.position.set(0,.48,.48);unit.add(led2);
  root.add(unit);
 }
+// Naam van de kleedkamer: Heaven of Shirts.
+const signGroup=new THREE.Group();
+const signBack=new THREE.Mesh(new THREE.BoxGeometry(4.9,.92,.16),mat(0x356b9a,.34,.22));
+signBack.position.set(0,6.02,-6.55);signGroup.add(signBack);
+const signCanvas=document.createElement('canvas');signCanvas.width=1200;signCanvas.height=220;
+const signCtx=signCanvas.getContext('2d');
+signCtx.clearRect(0,0,1200,220);
+signCtx.textAlign='center';signCtx.textBaseline='middle';
+signCtx.shadowColor='#9b65ff';signCtx.shadowBlur=28;
+signCtx.font='bold 112px Arial';signCtx.fillStyle='#f0f8ff';
+signCtx.fillText('HEAVEN OF SHIRTS',600,112);
+const signTexture=new THREE.CanvasTexture(signCanvas);signTexture.colorSpace=THREE.SRGBColorSpace;
+const signFace=new THREE.Mesh(new THREE.PlaneGeometry(4.55,.72),new THREE.MeshBasicMaterial({map:signTexture,transparent:true}));
+signFace.position.set(0,6.02,-6.455);signGroup.add(signFace);
+root.add(signGroup);
 // Doorlopende gebogen zitbank aan de binnenzijde van de lockers.
 const benchBase=new THREE.Mesh(new THREE.TorusGeometry(5.25,.22,16,120),benchMat);benchBase.rotation.x=Math.PI/2;benchBase.position.y=.48;benchBase.castShadow=true;root.add(benchBase);
 const benchSeat=new THREE.Mesh(new THREE.TorusGeometry(5.25,.42,16,120),lockerLight);benchSeat.rotation.x=Math.PI/2;benchSeat.position.y=.78;benchSeat.castShadow=true;root.add(benchSeat);
