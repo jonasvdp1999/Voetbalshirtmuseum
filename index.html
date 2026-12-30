@@ -124,7 +124,7 @@ const wallRadius=7.78,wallSegments=46;
 for(let i=0;i<wallSegments;i++){
  const a=arcStart+(i/(wallSegments-1))*arcLength;
  const x=Math.sin(a)*wallRadius,z=Math.cos(a)*wallRadius;
- const panel=new THREE.Mesh(new THREE.BoxGeometry(.48,4.55,.22,4,.055),i%2?wallPanelMat:wallMat);
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(.48,4.55,.22),i%2?wallPanelMat:wallMat);
  panel.position.set(x,2.18,z);panel.rotation.y=a+Math.PI;panel.castShadow=true;panel.receiveShadow=true;root.add(panel);
  const reveal=new THREE.Mesh(new THREE.BoxGeometry(.018,4.12,.025),i%2?ledBlue:tileLineMat);
  reveal.position.set(x,2.18,z-.13);reveal.rotation.y=a+Math.PI;root.add(reveal);
@@ -132,7 +132,7 @@ for(let i=0;i<wallSegments;i++){
 // Indirecte lichtkoof boven de lockers.
 for(let i=0;i<30;i++){
  const a=arcStart+(i/29)*arcLength,x=Math.sin(a)*7.18,z=Math.cos(a)*7.18;
- const soffit=new THREE.Mesh(new THREE.BoxGeometry(.48,.22,.62,3,.06),ceilingMat);
+ const soffit=new THREE.Mesh(new THREE.BoxGeometry(.48,.22,.62),ceilingMat);
  soffit.position.set(x,4.38,z);soffit.rotation.y=a+Math.PI;root.add(soffit);
  const strip=new THREE.Mesh(new THREE.BoxGeometry(.34,.025,.42),ledBlue);
  strip.position.set(x,4.245,z);strip.rotation.y=a+Math.PI;root.add(strip);
@@ -160,12 +160,12 @@ for(let i=0;i<lockerCount;i++){
  const a=lockerAngle(i),x=Math.sin(a)*lockerRadius,z=Math.cos(a)*lockerRadius;
  const unit=new THREE.Group();unit.position.set(x,0,z);unit.rotation.y=a+Math.PI;
  const bayW=1.30,depth=.92,backZ=-.27,frontZ=.52;
- const back=new THREE.Mesh(new THREE.BoxGeometry(bayW,3.42,.16,4,.045),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(bayW,3.42,.16),lockerBlue);back.position.set(0,1.78,backZ);back.castShadow=true;unit.add(back);
  for(const side of [-1,1]){
-  const panel=new THREE.Mesh(new THREE.BoxGeometry(.12,3.42,depth,4,.045),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
+  const panel=new THREE.Mesh(new THREE.BoxGeometry(.12,3.42,depth),lockerLight);panel.position.set(side*(bayW/2-.025),1.78,.10);panel.castShadow=true;unit.add(panel);
   const verticalLed=new THREE.Mesh(new THREE.BoxGeometry(.025,2.95,.025),side<0?ledBlue:ledPurple);verticalLed.position.set(side*.56,1.78,.50);unit.add(verticalLed);
  }
- const top=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.18,.98,4,.045),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.18,.98),lockerLight);top.position.set(0,3.53,.10);unit.add(top);
  const bottom=new THREE.Mesh(new THREE.BoxGeometry(bayW+.10,.16,.98),lockerLight);bottom.position.set(0,.10,.10);unit.add(bottom);
  const shelf=new THREE.Mesh(new THREE.BoxGeometry(bayW-.18,.11,.72),lockerDark);shelf.position.set(0,3.12,.12);unit.add(shelf);
  const rail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,bayW-.28,12),hangerRailMat);rail.rotation.z=Math.PI/2;rail.position.set(0,2.78,.36);unit.add(rail);
